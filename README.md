@@ -1,0 +1,35 @@
+# Velora — backend
+
+Premium parfyum do'koni uchun backend: Express + TypeScript + MongoDB, MVC arxitektura.
+
+## Ishga tushirish
+
+```bash
+npm install
+cp .env.example .env    # keyin .env ichidagi qiymatlarni to'ldiring
+npm run start:dev
+```
+
+- REST API (React uchun): `http://localhost:3003`
+- Admin panel (EJS): `http://localhost:3003/admin`
+
+Birinchi marta `/admin/signup` orqali admin hisobini yarating (faqat bitta admin bo'ladi), so'ng parfyumlarni qo'shing.
+
+## API
+
+| Method | URL | Auth | Vazifa |
+|---|---|---|---|
+| GET | `/member/admin` | — | Do'kon (admin) ma'lumoti |
+| POST | `/member/signup` | — | Ro'yxatdan o'tish |
+| POST | `/member/login` | — | Kirish |
+| POST | `/member/logout` | ✓ | Chiqish |
+| GET | `/member/detail` | ✓ | Mening profilim |
+| POST | `/member/update` | ✓ | Profilni yangilash (`memberImage` fayl) |
+| GET | `/member/top-users` | — | Eng faol foydalanuvchilar |
+| GET | `/product/all?page=1&limit=8&order=createdAt&productCollection=MEN&search=dior` | — | Parfyumlar ro'yxati |
+| GET | `/product/:id` | ixtiyoriy | Bitta parfyum (+ ko'rishlar soni) |
+| POST | `/order/create` | ✓ | Buyurtma berish |
+| GET | `/order/all?page=1&limit=5&orderStatus=PAUSE` | ✓ | Mening buyurtmalarim |
+| POST | `/order/update` | ✓ | Buyurtma holatini o'zgartirish |
+
+ER diagramma: `members`, `products`, `orders`, `orderItems`, `views`, `likes`, `follows`, `boardArticles`, `sessions`.
