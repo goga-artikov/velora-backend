@@ -4,11 +4,21 @@
    ============================================================ */
 
 :root {
-  --ink: #1b1030;          /* tungi parfyum shishasi */
+  --ink: #08160f;          /* tungi parfyum shishasi */
   --amethyst: #6d4bb8;
   --amber: #f0b45a;        /* parfyum suyuqligi */
   --rose: #ee8fb0;
   --mist: #6fc3d6;
+  /* orqa fon ranglari — Emerald */
+  --bg-1: #08160f;          /* to'q zumrad */
+  --bg-2: #0d2419;
+  --bg-3: #06110b;
+  --bg-glow: #143524;
+  --blob-1: #2f8f6b;        /* zumrad */
+  --blob-2: #a8d5ba;        /* shalfey */
+  --blob-3: #d9b77e;        /* oltin */
+  --blob-4: #4f7f6a;        /* mox */
+
   --glass: rgba(255, 255, 255, 0.08);
   --glass-strong: rgba(255, 255, 255, 0.14);
   --edge: rgba(255, 255, 255, 0.22);
@@ -24,7 +34,7 @@ body {
 body {
   margin: 0;
   color: var(--text);
-  background: var(--ink);
+  background: var(--bg-1);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
     "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -37,8 +47,8 @@ body {
   z-index: -1;
   overflow: hidden;
   background:
-    radial-gradient(120% 80% at 50% 120%, #2a1a4d 0%, transparent 60%),
-    linear-gradient(160deg, #1b1030 0%, #221440 55%, #170d29 100%);
+    radial-gradient(120% 80% at 50% 120%, var(--bg-glow) 0%, transparent 60%),
+    linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
 }
 
 .blob {
@@ -48,10 +58,10 @@ body {
   opacity: 0.7;
   animation: drift 26s ease-in-out infinite alternate;
 }
-.blob-amber   { width: 46vmax; height: 46vmax; left: -12vmax; top: 38%; background: var(--amber); opacity: 0.45; }
-.blob-amethyst{ width: 52vmax; height: 52vmax; right: -16vmax; top: -18vmax; background: var(--amethyst); animation-duration: 32s; }
-.blob-rose    { width: 30vmax; height: 30vmax; left: 38%; top: -10vmax; background: var(--rose); opacity: 0.4; animation-duration: 22s; }
-.blob-mist    { width: 22vmax; height: 22vmax; right: 8%; bottom: -8vmax; background: var(--mist); opacity: 0.35; animation-duration: 28s; }
+.blob-amber   { width: 46vmax; height: 46vmax; left: -12vmax; top: 38%; background: var(--blob-3); opacity: 0.45; }
+.blob-amethyst{ width: 52vmax; height: 52vmax; right: -16vmax; top: -18vmax; background: var(--blob-1); animation-duration: 32s; }
+.blob-rose    { width: 30vmax; height: 30vmax; left: 38%; top: -10vmax; background: var(--blob-2); opacity: 0.4; animation-duration: 22s; }
+.blob-mist    { width: 22vmax; height: 22vmax; right: 8%; bottom: -8vmax; background: var(--blob-4); opacity: 0.35; animation-duration: 28s; }
 
 @keyframes drift {
   0%   { transform: translate3d(0, 0, 0) scale(1); }
@@ -163,7 +173,7 @@ body {
   background: rgba(255, 255, 255, 0.1);
 }
 select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.4rem; }
-select.field option { color: #1b1030; }
+select.field option { color: #08160f; }
 
 .label {
   display: block;
@@ -244,7 +254,7 @@ select.field option { color: #1b1030; }
   background: rgba(255, 255, 255, 0.08);
   color: var(--text);
 }
-.status-select option { color: #1b1030; }
+.status-select option { color: #08160f; }
 .status-select[data-status="PROCESS"],
 .status-select[data-status="ACTIVE"] { background: rgba(111, 214, 160, 0.18); border-color: rgba(111, 214, 160, 0.5); color: #b9f5d4; }
 .status-select[data-status="PAUSE"]  { background: rgba(240, 180, 90, 0.18); border-color: rgba(240, 180, 90, 0.5); color: #fbdca9; }
