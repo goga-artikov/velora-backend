@@ -1,108 +1,60 @@
-<%- include('includes/header') %>
+<%- include('includes/header', { title: 'Sign up' }) %>
+<%- include('includes/nav', { active: 'signup' }) %>
 
-<link rel="stylesheet" type="text/css" href="/css/signup.css" />
+<main class="flex min-h-[calc(100vh-6rem)] items-center justify-center px-4 pb-16">
+  <form
+    onsubmit="return validateSignupForm()"
+    action="/admin/signup"
+    method="POST"
+    enctype="multipart/form-data"
+    class="glass w-full max-w-2xl rounded-[32px] p-8 sm:p-10"
+  >
+    <h1 class="text-2xl font-semibold">Create the admin account</h1>
+    <p class="mt-2 text-sm text-white/55">Velora has one admin. This account manages perfumes and users.</p>
 
-<body>
-  <div class="signup-container">
-    <form onsubmit="return validateSignupForm()" action="/admin/signup" method="POST" enctype="multipart/form-data">
-      <div class="signup-frame" style="width: 650px">
-        <div class="signup-top">
-          <span>Signup</span>
-          <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
-          <p>
-            Already signed up?
-            <a href="/admin/login" style="color: #6440fb">Login</a>
-          </p>
-        </div>
-
-        <div class="sign-input-frame" style="justify-content: space-between">
-          <div class="sign-up-frame">
-            <label>Admin nick *</label>
-            <input
-              type="text"
-              name="memberNick"
-              class="member-nick"
-              placeholder="Username"
-              value=""
-            />
-          </div>
-          <div class="sign-up-frame">
-            <label>Phone *</label>
-            <input
-              type="text"
-              name="memberPhone"
-              class="member-phone"
-              placeholder="Phone"
-              value=""
-            />
-          </div>
-        </div>
-        <div class="sign-input-frame" style="justify-content: space-between">
-          <div class="sign-up-frame">
-            <label>Password *</label>
-            <input
-              type="password"
-              name="memberPassword"
-              class="member-password"
-              placeholder="Password"
-              value=""
-            />
-          </div>
-          <div class="sign-up-frame">
-            <label>Repeat password *</label>
-            <input
-              type="password"
-              name="confirmPassword"
-              class="confirm-password"
-              placeholder="Repeat password"
-              value=""
-            />
-          </div>
-        </div>
-
-        <div class="signup-input-frame">
-          <div class="media-frame">
-            <img class="upload-img-frame" src="/img/default.jpeg" />
-            <div class="upload-container">
-              <span class="media-text">Admin image</span>
-              <div
-                class="file-box bs3-primary preview-image"
-                style="margin-top: 25px; display: flex"
-              >
-                <input
-                  class="upload-name"
-                  value="Choose image"
-                  disabled="disabled"
-                />
-                <label for="input-file" class="file-input-label"
-                  >Upload Image</label
-                >
-                <input
-                  type="file"
-                  id="input-file"
-                  class="upload-hidden form-control-file member-image"
-                  name="memberImage"
-                />
-              </div>
-              <p class="thumbnail-desc">
-                Please upload admin / shop image.<br />
-                Attention only:.jpg, .jpeg, or .png. <br />
-                formats allowed!
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <input name="memberType" value="ADMIN" hidden />
-
-        <button class="signup-btn btn" name="signup" type="submit">
-          Signup
-        </button>
+    <div class="mt-8 grid gap-8 sm:grid-cols-[180px_1fr]">
+      <!-- rasm -->
+      <div>
+        <label class="upload-slot" style="border-radius: 50%" for="member-image">
+          <div id="signup-droplet" class="droplet h-16 w-16 !animate-none" aria-hidden="true"></div>
+          <img id="signup-preview" alt="Admin image preview" class="absolute inset-0" style="display: none" />
+          <input id="member-image" type="file" name="memberImage" class="member-image" accept="image/png, image/jpeg" />
+        </label>
+        <p id="signup-file-name" class="mt-3 text-center text-xs text-white/50">Shop image, JPG or PNG</p>
       </div>
-    </form>
-  </div>
 
-  <script type="text/javascript" src="/js/signup.js"></script>
-</body>
+      <!-- maydonlar -->
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="label" for="nick">Admin nick</label>
+          <input id="nick" type="text" name="memberNick" class="field member-nick" placeholder="velora_admin" autocomplete="username" />
+        </div>
+        <div>
+          <label class="label" for="phone">Phone</label>
+          <input id="phone" type="text" name="memberPhone" class="field member-phone" placeholder="010 1234 5678" autocomplete="tel" />
+        </div>
+        <div>
+          <label class="label" for="password">Password</label>
+          <input id="password" type="password" name="memberPassword" class="field member-password" placeholder="••••••••" autocomplete="new-password" />
+        </div>
+        <div>
+          <label class="label" for="confirm">Repeat password</label>
+          <input id="confirm" type="password" name="confirmPassword" class="field confirm-password" placeholder="••••••••" autocomplete="new-password" />
+        </div>
+      </div>
+    </div>
 
+    <input name="memberType" value="ADMIN" hidden />
+
+    <div class="mt-10 flex flex-col-reverse items-center justify-between gap-4 sm:flex-row">
+      <p class="text-sm text-white/55">
+        Already have an account?
+        <a href="/admin/login" class="text-amber-200 hover:text-amber-100">Log in</a>
+      </p>
+      <button type="submit" class="btn btn-liquid w-full sm:w-auto">Create account</button>
+    </div>
+  </form>
+</main>
+
+<script src="/js/signup.js"></script>
 <%- include('includes/footer') %>

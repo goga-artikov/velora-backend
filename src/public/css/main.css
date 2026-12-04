@@ -1,7 +1,274 @@
+/* ============================================================
+   VELORA ADMIN — Liquid glass
+   Tailwind layout uchun, bu fayl esa shisha effektlari uchun.
+   ============================================================ */
+
+:root {
+  --ink: #1b1030;          /* tungi parfyum shishasi */
+  --amethyst: #6d4bb8;
+  --amber: #f0b45a;        /* parfyum suyuqligi */
+  --rose: #ee8fb0;
+  --mist: #6fc3d6;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(255, 255, 255, 0.14);
+  --edge: rgba(255, 255, 255, 0.22);
+  --text: #f6f1ff;
+  --muted: rgba(246, 241, 255, 0.62);
+}
+
 html,
 body {
-  padding: 0;
+  min-height: 100%;
+}
+
+body {
   margin: 0;
-  height: 100%;
+  color: var(--text);
+  background: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Oqib turgan suyuqlik (orqa fon) ---------- */
+.liquid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 50% 120%, #2a1a4d 0%, transparent 60%),
+    linear-gradient(160deg, #1b1030 0%, #221440 55%, #170d29 100%);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.7;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.blob-amber   { width: 46vmax; height: 46vmax; left: -12vmax; top: 38%; background: var(--amber); opacity: 0.45; }
+.blob-amethyst{ width: 52vmax; height: 52vmax; right: -16vmax; top: -18vmax; background: var(--amethyst); animation-duration: 32s; }
+.blob-rose    { width: 30vmax; height: 30vmax; left: 38%; top: -10vmax; background: var(--rose); opacity: 0.4; animation-duration: 22s; }
+.blob-mist    { width: 22vmax; height: 22vmax; right: 8%; bottom: -8vmax; background: var(--mist); opacity: 0.35; animation-duration: 28s; }
+
+@keyframes drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(4vmax, -3vmax, 0) scale(1.08); }
+  100% { transform: translate3d(-3vmax, 4vmax, 0) scale(0.96); }
+}
+
+/* ---------- Shisha panel ---------- */
+.glass {
+  position: relative;
+  background: linear-gradient(145deg, var(--glass-strong), var(--glass) 60%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid var(--edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),     /* yuqori chekka yaltirog'i */
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 60px -28px rgba(8, 3, 20, 0.75);
+}
+
+/* tomchi yaltirog'i: yuqori chap burchakdagi yorug'lik */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 18% 0%, rgba(255, 255, 255, 0.28), transparent 70%),
+    radial-gradient(40% 30% at 100% 100%, rgba(240, 180, 90, 0.10), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- Bosh sahifadagi katta tomchi ---------- */
+.droplet {
+  position: relative;
+  border-radius: 50%;
+  -webkit-backdrop-filter: blur(6px) saturate(220%) brightness(1.15);
+  backdrop-filter: blur(6px) saturate(220%) brightness(1.15);
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.85) 0 4%, rgba(255, 255, 255, 0.25) 9%, transparent 22%),
+    radial-gradient(circle at 70% 80%, rgba(240, 180, 90, 0.35), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.14) 70%, rgba(255, 255, 255, 0.32) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 -18px 40px rgba(240, 180, 90, 0.25),
+    inset 0 16px 30px rgba(255, 255, 255, 0.18),
+    0 40px 80px -30px rgba(240, 180, 90, 0.45);
+  animation: float 9s ease-in-out infinite;
+}
+.droplet::after {           /* pastki aks (caustic) */
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -14%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(240, 180, 90, 0.45), transparent);
+  filter: blur(8px);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+/* ---------- Brend ---------- */
+.wordmark {
+  font-weight: 200;
+  letter-spacing: 0.32em;
+  background: linear-gradient(180deg, #ffffff 0%, #f6e2bd 70%, var(--amber) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Navigatsiya ---------- */
+.nav-link {
+  border-radius: 9999px;
+  padding: 0.45rem 0.7rem;
+  white-space: nowrap;
+  color: var(--muted);
+  transition: color 0.2s, background 0.2s;
+}
+.nav-link:hover { color: var(--text); }
+@media (min-width: 640px) { .nav-link { padding: 0.45rem 1rem; } }
+.nav-link[aria-current="page"] {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Forma elementlari ---------- */
+.field {
   width: 100%;
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.2s, background 0.2s;
+}
+.field::placeholder { color: rgba(246, 241, 255, 0.35); }
+.field:focus {
+  outline: none;
+  border-color: rgba(240, 180, 90, 0.7);
+  background: rgba(255, 255, 255, 0.1);
+}
+select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.4rem; }
+select.field option { color: #1b1030; }
+
+.label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---------- Tugmalar ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-liquid {                 /* amber suyuqlik to'ldirilgan shisha */
+  color: #2a1606;
+  background:
+    radial-gradient(80% 120% at 30% 0%, rgba(255, 255, 255, 0.75), transparent 55%),
+    linear-gradient(180deg, #f8cf86, var(--amber) 60%, #d9922f);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 -3px 8px rgba(160, 90, 20, 0.35), 0 12px 30px -10px rgba(240, 180, 90, 0.6);
+}
+.btn-liquid:hover { box-shadow: inset 0 -3px 8px rgba(160, 90, 20, 0.35), 0 16px 36px -10px rgba(240, 180, 90, 0.8); }
+
+.btn-ghost {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* klaviatura fokusi doim ko'rinsin */
+.btn:focus-visible,
+.nav-link:focus-visible,
+.field:focus-visible,
+.upload-slot:focus-within {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* ---------- Jadval ---------- */
+.glass-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.glass-table th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.glass-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+}
+.glass-table tbody tr { transition: background 0.2s; }
+.glass-table tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
+.glass-table tbody tr:last-child td { border-bottom: 0; }
+
+/* ---------- Status tanlagich (rangli) ---------- */
+.status-select {
+  appearance: none;
+  border-radius: 9999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+.status-select option { color: #1b1030; }
+.status-select[data-status="PROCESS"],
+.status-select[data-status="ACTIVE"] { background: rgba(111, 214, 160, 0.18); border-color: rgba(111, 214, 160, 0.5); color: #b9f5d4; }
+.status-select[data-status="PAUSE"]  { background: rgba(240, 180, 90, 0.18); border-color: rgba(240, 180, 90, 0.5); color: #fbdca9; }
+.status-select[data-status="BLOCK"]  { background: rgba(238, 143, 176, 0.18); border-color: rgba(238, 143, 176, 0.5); color: #ffc9da; }
+.status-select[data-status="DELETE"] { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.15); color: rgba(246, 241, 255, 0.45); }
+
+/* ---------- Rasm yuklash slotlari ---------- */
+.upload-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  transition: border-color 0.2s, background 0.2s;
+}
+.upload-slot:hover { border-color: rgba(240, 180, 90, 0.7); background: rgba(255, 255, 255, 0.09); }
+.upload-slot input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.upload-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+/* harakatni kamaytirish so'ralgan bo'lsa */
+@media (prefers-reduced-motion: reduce) {
+  .blob, .droplet { animation: none; }
 }

@@ -1,89 +1,68 @@
-<%- include('includes/header') %>
+<%- include('includes/header', { title: 'Users' }) %>
+<%- include('includes/nav', { active: 'users' }) %>
 
-<link rel="stylesheet" type="text/css" href="/css/users.css" />
-
-<body>
-  <div class="users-container">
-    <% if(!member) { %>
-    <div class="navigation-menu">
-      <ul class="nav justify-content-center">
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link active" href="/admin/">Home</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/signup">SignUp</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/login">Login</a>
-        </li>
-      </ul>
+<main class="mx-auto max-w-5xl px-4 pb-20 pt-10">
+  <% if (!member) { %>
+    <div class="glass mx-auto mt-16 max-w-sm rounded-[28px] p-10 text-center">
+      <p class="text-lg">Log in to see users</p>
+      <a href="/admin/login" class="btn btn-liquid mt-6">Log in</a>
     </div>
+  <% } else { %>
+    <h1 class="text-3xl font-semibold sm:text-4xl">Users</h1>
+    <p class="mt-2 text-sm text-white/55">
+      <%= users.length %> customers. Blocked users can't log in to the shop.
+    </p>
 
-    <div class="users-frame" style="color: #dddddd">
-      <div class="board" style="font-size: 40px">Please login first!</div>
-    </div>
-
-    <% } else { %>
-    <div class="navigation-menu">
-      <ul class="nav justify-content-center">
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link active" href="/admin/">Home</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/product/all">Products</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/user/all">Users</a>
-        </li>
-        <li
-          class="nav-item"
-          style="cursor: pointer"
-          onclick="return confirm('Do you really want to logout?')"
-        >
-          <a class="nav-link" href="/admin/logout">Logout</a>
-        </li>
-      </ul>
-    </div>
-
-    <div class="users-frame">
-      <div class="board">
-        <div class="user-table">
-          <span class="header-name" style="margin-bottom: 30px"
-            >All Users List</span
-          >
-          <table class="table table-hover table-sm">
-            <thead class="thead-light">
-              <tr class="thead-light">
-                <th scope="col">No</th>
-                <th scope="col">Name</th>
-                <th scope="col">Phone</th>
-                <th scope="col">Status</th>
+    <section class="glass mt-8 overflow-hidden rounded-[28px]">
+      <% if (!users.length) { %>
+        <div class="px-6 py-16 text-center">
+          <p class="text-lg">No customers yet</p>
+          <p class="mt-2 text-sm text-white/55">Users appear here after they sign up in the shop.</p>
+        </div>
+      <% } else { %>
+        <div class="overflow-x-auto">
+          <table class="glass-table text-sm">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>User</th>
+                <th>Phone</th>
+                <th>Points</th>
+                <th>Status</th>
               </tr>
             </thead>
-            <!--  LOOP PRODUCTS: START  -->
-             <% users.map(function(value, index) { %>
-            <tbody style="background: white">
-              <td><%= index + 1 %></td>
-              <td><%= value.memberNick %></td>
-              <td><%= value.memberPhone %></td>
-              <td style="width: 13%">
-                <select class="spec-select member-status" id="<%= value._id %>">
-                  <option value="ACTIVE" <%= value.memberStatus === 'ACTIVE' ? 'selected' : '' %>>ACTIVE</option>
-                  <option value="BLOCK" <%= value.memberStatus === 'BLOCK' ? 'selected' : '' %>>BLOCK</option>
-                  <option value="DELETE" <%= value.memberStatus === 'DELETE' ? 'selected' : '' %>>DELETE</option>
-                </select>
-              </td>
+            <tbody>
+              <% users.forEach(function (value, index) { %>
+                <tr>
+                  <td class="text-white/40"><%= index + 1 %></td>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <% if (value.memberImage) { %>
+                        <img src="/<%= value.memberImage %>" alt="" class="h-9 w-9 rounded-full object-cover ring-1 ring-white/20" />
+                      <% } else { %>
+                        <div class="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-xs ring-1 ring-white/20"><%= value.memberNick.charAt(0).toUpperCase() %></div>
+                      <% } %>
+                      <span class="font-medium"><%= value.memberNick %></span>
+                    </div>
+                  </td>
+                  <td class="text-white/75"><%= value.memberPhone %></td>
+                  <td class="text-white/75"><%= value.memberPoints || 0 %></td>
+                  <td>
+                    <select class="status-select member-status" id="<%= value._id %>" data-status="<%= value.memberStatus %>" aria-label="Status of <%= value.memberNick %>">
+                      <option value="ACTIVE" <%= value.memberStatus === 'ACTIVE' ? 'selected' : '' %>>Active</option>
+                      <option value="BLOCK" <%= value.memberStatus === 'BLOCK' ? 'selected' : '' %>>Blocked</option>
+                      <option value="DELETE" <%= value.memberStatus === 'DELETE' ? 'selected' : '' %>>Deleted</option>
+                    </select>
+                  </td>
+                </tr>
+              <% }) %>
             </tbody>
-            <% }) %>
-            <!--  LOOP PRODUCTS: END  -->
           </table>
         </div>
-      </div>
-    </div>
-    <% } %>
-  </div>
+      <% } %>
+    </section>
+  <% } %>
+</main>
 
-  <script type="text/javascript" src="/js/users.js"></script>
-</body>
-
+<script src="/js/users.js"></script>
 <%- include('includes/footer') %>

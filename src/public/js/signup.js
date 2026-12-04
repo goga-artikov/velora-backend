@@ -1,26 +1,21 @@
 console.log("Signup frontend javascript file");
 
 $(function () {
-  const fileTarget = $(".file-box .upload-hidden");
-  let filename;
+  // Rasm tanlanganda oldindan ko'rsatish
+  $("#member-image").on("change", function () {
+    const file = this.files[0];
+    if (!file) return;
 
-  fileTarget.on("change", function () {
-    if (window.FileReader) {
-      const uploadFile = $(this)[0].files[0];
-      console.log("uploadFile:", uploadFile);
-      const fileType = uploadFile["type"],
-        validImageType = ["image/jpg", "image/jpeg", "image/png"];
-      if (!validImageType.includes(fileType)) {
-        alert("Please insert only jpeg, jpg and png!");
-      } else {
-        if (uploadFile) {
-          console.log(URL.createObjectURL(uploadFile));
-          $(".upload-img-frame").attr("src", URL.createObjectURL(uploadFile)).addClass("success");
-        }
-        filename = $(this)[0].files[0].name;
-      }
-      $(this).siblings(".upload-name").val(filename);
+    const validImageType = ["image/jpg", "image/jpeg", "image/png"];
+    if (!validImageType.includes(file.type)) {
+      alert("Only JPG and PNG images are allowed.");
+      this.value = "";
+      return;
     }
+
+    $("#signup-droplet").hide();
+    $("#signup-preview").attr("src", URL.createObjectURL(file)).show();
+    $("#signup-file-name").text(file.name);
   });
 });
 
@@ -30,21 +25,17 @@ function validateSignupForm() {
     memberPassword = $(".member-password").val(),
     confirmPassword = $(".confirm-password").val();
 
-  if (memberNick === "" || memberPhone === "" || memberPassword === "" || confirmPassword === "") {
-    alert("please insert all required inputs!");
+  if (!memberNick || !memberPhone || !memberPassword || !confirmPassword) {
+    alert("Fill in nick, phone and both password fields.");
     return false;
   }
   if (memberPassword !== confirmPassword) {
-    alert("password differs, please check!");
+    alert("The passwords don't match.");
     return false;
   }
-
-    const memberImage =
-        $(".member-image").get(0).files[0] ? $(".member-image").get(0).files[0].name : null;
-  if (!memberImage) {
-    alert("Please insert admin image");
+  if (!$(".member-image").get(0).files[0]) {
+    alert("Add a shop image.");
     return false;
   }
-
   return true;
 }

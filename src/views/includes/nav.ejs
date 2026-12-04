@@ -1,0 +1,16 @@
+<header class="sticky top-0 z-20 px-4 pt-4 sm:pt-6">
+  <nav class="glass mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2">
+    <a href="/admin" class="wordmark text-sm sm:text-base">VELORA</a>
+
+    <div class="flex items-center gap-1 text-sm">
+      <% if (member) { %>
+        <a href="/admin/product/all" class="nav-link" <%- active === 'products' ? 'aria-current="page"' : '' %>>Perfumes</a>
+        <a href="/admin/user/all" class="nav-link" <%- active === 'users' ? 'aria-current="page"' : '' %>>Users</a>
+        <a href="/admin/logout" class="nav-link" onclick="return confirm('Log out of Velora Admin?')">Log out</a>
+      <% } else { %>
+        <a href="/admin/login" class="nav-link" <%- active === 'login' ? 'aria-current="page"' : '' %>>Log in</a>
+        <a href="/admin/signup" class="nav-link" <%- active === 'signup' ? 'aria-current="page"' : '' %>>Sign up</a>
+      <% } %>
+    </div>
+  </nav>
+</header>

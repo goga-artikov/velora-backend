@@ -1,45 +1,30 @@
-<%- include('includes/header') %>
+<%- include('includes/header', { title: 'Log in' }) %>
+<%- include('includes/nav', { active: 'login' }) %>
 
-<link rel="stylesheet" type="text/css" href="/css/login.css" />
+<main class="flex min-h-[calc(100vh-6rem)] items-center justify-center px-4 pb-16">
+  <form action="/admin/login" method="POST" class="glass w-full max-w-sm rounded-[32px] p-8 sm:p-10">
+    <div class="droplet mx-auto mb-6 h-14 w-14" aria-hidden="true"></div>
+    <h1 class="text-center text-2xl font-semibold">Log in to Velora</h1>
+    <p class="mt-2 text-center text-sm text-white/55">Use your admin nick and password.</p>
 
-<body>
-  <form class="login-container" action="/admin/login" METHOD="POST">
-    <div class="login-frame">
-      <div class="login-top">
-        <span>Enter</span>
-        <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
-        <p>
-          Not registered yet?
-          <a href="/admin/signup" style="color: #6440fb">Signup</a>
-        </p>
+    <div class="mt-8 space-y-4">
+      <div>
+        <label class="label" for="memberNick">Admin nick</label>
+        <input id="memberNick" type="text" name="memberNick" class="field member-nick" placeholder="velora_admin" autocomplete="username" required />
       </div>
-      <div class="login-input-frame">
-        <div class="login-input-container">
-          <label>Admin nick *</label>
-          <input
-            type="text"
-            name="memberNick"
-            class="member-nick"
-            placeholder="Username"
-            value=""
-            required
-          />
-        </div>
-        <div class="login-input-container">
-          <label>Password *</label>
-          <input
-            type="password"
-            name="memberPassword"
-            class="member-password"
-            placeholder="Password"
-            value=""
-            required
-          />
-        </div>
+      <div>
+        <label class="label" for="memberPassword">Password</label>
+        <input id="memberPassword" type="password" name="memberPassword" class="field member-password" placeholder="••••••••" autocomplete="current-password" required />
       </div>
-      <button class="login-btn btn" name="login" type="submit">Login</button>
     </div>
+
+    <button type="submit" class="btn btn-liquid mt-8 w-full">Log in</button>
+
+    <p class="mt-6 text-center text-sm text-white/55">
+      No admin account yet?
+      <a href="/admin/signup" class="text-amber-200 hover:text-amber-100">Sign up</a>
+    </p>
   </form>
-</body>
+</main>
 
 <%- include('includes/footer') %>

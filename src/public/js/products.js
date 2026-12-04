@@ -1,32 +1,35 @@
 console.log("Products frontend javascript file");
 
 $(function () {
+  // "Add perfume" — formani ochadi
   $("#process-btn").on("click", () => {
-    $(".dish-container").slideToggle(500);
-    $("#process-btn").css("display", "none");
+    $(".product-form").slideDown(400);
+    $("#process-btn").hide();
   });
 
+  // "Cancel" — formani yopadi
   $("#cancel-btn").on("click", () => {
-    $(".dish-container").slideToggle(100);
-    $("#process-btn").css("display", "flex");
+    $(".product-form").slideUp(200);
+    $("#process-btn").show();
   });
 
+  // Statusni o'zgartirish
   $(".new-product-status").on("change", async function (e) {
     const id = e.target.id;
-    const productStatus = $(`#${id}.new-product-status`).val();
+    const select = $(`#${id}.new-product-status`);
+    const productStatus = select.val();
 
     try {
       const response = await axios.post(`/admin/product/${id}`, { productStatus: productStatus });
-      console.log("response:", response);
       const result = response.data;
       if (result.data) {
-        $(".new-product-status").blur();
+        select.attr("data-status", productStatus).blur();
       } else {
-        alert("Product update failed!");
+        alert("Couldn't update the status. Try again.");
       }
     } catch (err) {
       console.log(err);
-      alert("Product update failed!");
+      alert("Couldn't update the status. Try again.");
     }
   });
 });
@@ -38,31 +41,31 @@ function validateForm() {
   const productLeftCount = $(".product-left-count").val();
   const productCollection = $(".product-collection").val();
   const productDesc = $(".product-desc").val();
-  const productStatus = $(".product-status").val();
 
-  if (productBrand === "" || productName === "" || productPrice === "" || productLeftCount === "" || productCollection === "" || productDesc === "" || productStatus === "") {
-    alert("Please insert all details!");
+  if (!productBrand || !productName || !productPrice || !productLeftCount || !productCollection || !productDesc) {
+    alert("Fill in brand, name, price, stock and description.");
     return false;
-  } else return true;
+  }
+  return true;
 }
 
+// Tanlangan rasmni slotda ko'rsatadi
 function previewFileHandler(input, order) {
-  const imgClassName = input.className;
-  console.log("input:", input);
+  const file = input.files[0];
+  if (!file) return;
 
-  const file = $(` .${imgClassName}`).get(0).files[0];
-  const fileType = file["type"];
   const validImageType = ["image/jpg", "image/jpeg", "image/png"];
-
-  if (!validImageType.includes(fileType)) {
-    alert("Please insert only jpeg, jpg and png!");
-  } else {
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = function () {
-        $(`#image-section-${order}`).attr("src", reader.result);
-      };
-      reader.readAsDataURL(file);
-    }
+  if (!validImageType.includes(file.type)) {
+    alert("Only JPG and PNG images are allowed.");
+    input.value = "";
+    return;
   }
+
+  const reader = new FileReader();
+  reader.onload = function () {
+    $(`#image-section-${order}`)
+      .attr("src", reader.result)
+      .removeClass("!h-8 !w-8 opacity-60");
+  };
+  reader.readAsDataURL(file);
 }
