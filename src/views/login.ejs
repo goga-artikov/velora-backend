@@ -2,7 +2,10 @@
 <%- include('includes/nav', { active: 'login' }) %>
 
 <main class="flex min-h-[calc(100vh-6rem)] items-center justify-center px-4 pb-16">
-  <form action="/admin/login" method="POST" class="glass w-full max-w-sm rounded-[32px] p-8 sm:p-10">
+  <form action="/admin/login" method="POST" data-tilt class="glass w-full max-w-sm rounded-[32px] p-8 sm:p-10">
+    <div class="beams" aria-hidden="true">
+      <span class="beam beam-t"></span><span class="beam beam-r"></span><span class="beam beam-b"></span><span class="beam beam-l"></span>
+    </div>
     <div class="droplet mx-auto mb-6 h-14 w-14" aria-hidden="true"></div>
     <h1 class="text-center text-2xl font-semibold">Log in to Velora</h1>
     <p class="mt-2 text-center text-sm text-white/55">Use your admin nick and password.</p>
@@ -27,4 +30,5 @@
   </form>
 </main>
 
+<script src="/js/main.js"></script>
 <%- include('includes/footer') %>
