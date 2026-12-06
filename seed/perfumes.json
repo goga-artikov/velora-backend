@@ -7,8 +7,7 @@
     "productPrice": 325,
     "productLeftCount": 14,
     "productDesc": "Jasmine and saffron meet ambergris and freshly cut cedar. A luminous, mineral warmth that stays on skin and fabric for hours.",
-    "image": "baccarat-rouge-540.webp",
-    "glass": "#c9474a"
+    "image": "baccarat-rouge-540.jpg"
   },
   {
     "productBrand": "Le Labo",
@@ -18,8 +17,7 @@
     "productPrice": 230,
     "productLeftCount": 18,
     "productDesc": "Australian sandalwood, cardamom and violet over leather and papyrus. Smoky, dry and quietly addictive.",
-    "image": "santal-33.webp",
-    "glass": "#d8cfc0"
+    "image": "santal-33.jpg"
   },
   {
     "productBrand": "Byredo",
@@ -29,8 +27,7 @@
     "productPrice": 210,
     "productLeftCount": 11,
     "productDesc": "Bergamot, juniper and pine needles fade into vanilla and sandalwood. Fresh soil, campfire, open road.",
-    "image": "gypsy-water.webp",
-    "glass": "#e6e2d8"
+    "image": "gypsy-water.jpg"
   },
   {
     "productBrand": "Jo Malone London",
@@ -40,8 +37,7 @@
     "productPrice": 165,
     "productLeftCount": 22,
     "productDesc": "Ambrette seeds, sea salt and sage. Windswept cliffs and a mineral breeze, bright and easy to wear every day.",
-    "image": "wood-sage-sea-salt.webp",
-    "glass": "#a9bcc8"
+    "image": "wood-sage-sea-salt.jpg"
   },
   {
     "productBrand": "Dior",
@@ -51,8 +47,7 @@
     "productPrice": 185,
     "productLeftCount": 20,
     "productDesc": "Grapefruit and cinnamon open onto lavender, licorice and amberwood. Concentrated, spicy and long-lasting.",
-    "image": "sauvage-elixir.webp",
-    "glass": "#1f2a44"
+    "image": "sauvage-elixir.jpg"
   },
   {
     "productBrand": "Creed",
@@ -62,8 +57,7 @@
     "productPrice": 495,
     "productLeftCount": 6,
     "productDesc": "Pineapple, blackcurrant and birch over oakmoss and musk. Smoky fruit with a confident, polished trail.",
-    "image": "aventus.webp",
-    "glass": "#20211f"
+    "image": "aventus.jpg"
   },
   {
     "productBrand": "Tom Ford",
@@ -73,8 +67,7 @@
     "productPrice": 290,
     "productLeftCount": 9,
     "productDesc": "Rare oud, rosewood and cardamom, softened by tonka bean and amber. Dark, smooth and refined.",
-    "image": "oud-wood.webp",
-    "glass": "#5a3420"
+    "image": "oud-wood.jpg"
   },
   {
     "productBrand": "Chanel",
@@ -84,8 +77,7 @@
     "productPrice": 185,
     "productLeftCount": 16,
     "productDesc": "Citrus and lavender settle into New Caledonian sandalwood and cedar. Clean, woody and timeless.",
-    "image": "bleu-de-chanel.webp",
-    "glass": "#243b5c"
+    "image": "bleu-de-chanel.jpg"
   },
   {
     "productBrand": "Chanel",
@@ -95,8 +87,7 @@
     "productPrice": 150,
     "productLeftCount": 19,
     "productDesc": "Orange and bergamot with rose and jasmine over patchouli and vetiver. Bright, fresh and unmistakably elegant.",
-    "image": "coco-mademoiselle.webp",
-    "glass": "#e9b9a8"
+    "image": "coco-mademoiselle.jpg"
   },
   {
     "productBrand": "Dior",
@@ -106,8 +97,7 @@
     "productPrice": 135,
     "productLeftCount": 21,
     "productDesc": "Grasse rose and lily of the valley over iris and vanilla. A soft floral bouquet with a velvety finish.",
-    "image": "miss-dior.webp",
-    "glass": "#e8c2c8"
+    "image": "miss-dior.jpg"
   },
   {
     "productBrand": "Yves Saint Laurent",
@@ -117,8 +107,7 @@
     "productPrice": 135,
     "productLeftCount": 17,
     "productDesc": "French lavender and orange blossom on a warm base of vanilla and musk. Floral, bold and free.",
-    "image": "libre.webp",
-    "glass": "#d9b46b"
+    "image": "libre.jpg"
   },
   {
     "productBrand": "Guerlain",
@@ -128,8 +117,7 @@
     "productPrice": 130,
     "productLeftCount": 8,
     "productDesc": "Bergamot, iris and tonka bean wrapped in Tahitian vanilla. The original oriental, powdery and warm.",
-    "image": "shalimar.webp",
-    "glass": "#8fb2cf"
+    "image": "shalimar.jpg"
   },
   {
     "productBrand": "Xerjoff",
@@ -139,8 +127,7 @@
     "productPrice": 310,
     "productLeftCount": 7,
     "productDesc": "Sicilian honey, lavender and tobacco leaf over cinnamon and tonka. Sweet, golden and rich.",
-    "image": "naxos.webp",
-    "glass": "#b7842f"
+    "image": "naxos.jpg"
   },
   {
     "productBrand": "Amouage",
@@ -150,8 +137,7 @@
     "productPrice": 370,
     "productLeftCount": 5,
     "productDesc": "Frankincense, oregano and amber with leather and oud. Smoky, resinous and dramatic.",
-    "image": "interlude-man.webp",
-    "glass": "#2f4a3c"
+    "image": "interlude-man.jpg"
   },
   {
     "productBrand": "Parfums de Marly",
@@ -161,8 +147,7 @@
     "productPrice": 350,
     "productLeftCount": 10,
     "productDesc": "Apple, lavender and geranium over vanilla, cardamom and guaiac wood. Fresh and spicy, with a creamy dry-down.",
-    "image": "layton.webp",
-    "glass": "#6b7a8f"
+    "image": "layton.jpg"
   },
   {
     "productBrand": "Kilian Paris",
@@ -172,7 +157,6 @@
     "productPrice": 295,
     "productLeftCount": 12,
     "productDesc": "Cognac, cinnamon and tonka bean with praline and sandalwood. Warm, boozy and gourmand.",
-    "image": "angels-share.webp",
-    "glass": "#8a4a1e"
+    "image": "angels-share.jpg"
   }
 ]

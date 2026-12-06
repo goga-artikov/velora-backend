@@ -4,7 +4,8 @@
  * Ishga tushirish:  npm run seed
  *
  * 1. seed/perfumes.json dan parfyumlar ro'yxatini o'qiydi
- * 2. seed/images/ dagi flakon rasmlarini uploads/products/ ga nusxalaydi
+ * 2. seed/images/ dagi original flakon rasmlarini uploads/products/ ga nusxalaydi
+ *    (rasmlarni avval yuklab oling: bash seed/download-images.sh)
  * 3. Har bir parfyumni bazaga yozadi (status: PROCESS, ya'ni do'konda ko'rinadi)
  *
  * Qayta ishga tushirsa ham dublikat qilmaydi: brend + nom + hajm bo'yicha yangilaydi.
@@ -41,6 +42,16 @@ async function seed() {
     fs.readFileSync(path.join(SEED_DIR, "perfumes.json"), "utf8"),
   );
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+
+  // rasmlar yuklab olinganini tekshirish
+  const missing = perfumes.filter(
+    (item) => !fs.existsSync(path.join(SEED_DIR, "images", item.image)),
+  );
+  if (missing.length) {
+    throw new Error(
+      `${missing.length} ta rasm topilmadi. Avval ishga tushiring: bash seed/download-images.sh`,
+    );
+  }
 
   for (const item of perfumes) {
     // rasmni uploads/products ga nusxalash

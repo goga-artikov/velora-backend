@@ -5,3 +5,6 @@ dist
 .env
 
 uploads
+
+# Fragrantica'dan yuklanadigan rasmlar (mualliflik huquqi brendlarda)
+seed/images/*.jpg

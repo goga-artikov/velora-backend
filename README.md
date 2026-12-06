@@ -18,10 +18,11 @@ Birinchi marta `/admin/signup` orqali admin hisobini yarating (faqat bitta admin
 Do'konni 16 ta premium parfyum bilan to'ldirish uchun:
 
 ```bash
+bash seed/download-images.sh   # original flakon rasmlarini yuklab oladi
 npm run seed
 ```
 
-Rasmlar `seed/images/` dan `uploads/products/` ga nusxalanadi, parfyumlar `PROCESS` holatida qo'shiladi. Qayta ishga tushirsa dublikat qilmaydi.
+Rasmlar Fragrantica'dan `seed/images/` ga yuklanadi (GitHub'ga chiqmaydi), keyin `uploads/products/` ga nusxalanadi, parfyumlar `PROCESS` holatida qo'shiladi. Qayta ishga tushirsa dublikat qilmaydi.
 
 ## API
 
