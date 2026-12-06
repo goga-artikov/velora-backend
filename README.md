@@ -13,7 +13,15 @@ npm run start:dev
 - REST API (React uchun): `http://localhost:3003`
 - Admin panel (EJS): `http://localhost:3003/admin`
 
-Birinchi marta `/admin/signup` orqali admin hisobini yarating (faqat bitta admin bo'ladi), so'ng parfyumlarni qo'shing.
+Birinchi marta `/admin/signup` orqali admin hisobini yarating (faqat bitta admin bo'ladi).
+
+Do'konni 16 ta premium parfyum bilan to'ldirish uchun:
+
+```bash
+npm run seed
+```
+
+Rasmlar `seed/images/` dan `uploads/products/` ga nusxalanadi, parfyumlar `PROCESS` holatida qo'shiladi. Qayta ishga tushirsa dublikat qilmaydi.
 
 ## API
 
