@@ -18,7 +18,7 @@ Birinchi marta `/admin/signup` orqali admin hisobini yarating (faqat bitta admin
 Do'konni 16 ta premium parfyum bilan to'ldirish uchun:
 
 ```bash
-bash seed/download-images.sh   # original flakon rasmlarini yuklab oladi
+bash seed/download-images.sh   # original flakon rasmlarini yuklab, oq fonini olib tashlaydi
 npm run seed
 ```
 

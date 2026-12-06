@@ -1,0 +1,78 @@
+/**
+ * Flakon rasmlarining oq fonini olib tashlab, shaffof PNG qiladi.
+ *
+ * Ishga tushirish:  node seed/remove-bg.js   (download-images.sh o'zi chaqiradi)
+ *
+ * Usul: rasm chetidan boshlab "oq va rangsiz" piksellarni to'ldirib (flood fill) boramiz.
+ * Faqat chetga ulangan oq joylar o'chadi, shisha ichidagi oq yaltirashlar qoladi.
+ */
+const fs = require("fs");
+const path = require("path");
+const sharp = require("sharp");
+
+const DIR = path.join(__dirname, "images");
+
+async function removeBackground(file) {
+  const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const n = w * h;
+
+  // fon nomzodi: oq (min >= 236) va rangsiz (max - min <= 22)
+  const cand = new Uint8Array(n);
+  const minv = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    const r = data[i * 3], g = data[i * 3 + 1], b = data[i * 3 + 2];
+    const mn = Math.min(r, g, b), mx = Math.max(r, g, b);
+    minv[i] = mn;
+    cand[i] = mn >= 236 && mx - mn <= 22 ? 1 : 0;
+  }
+
+  // chetdan flood fill
+  const bg = new Uint8Array(n);
+  const stack = [];
+  const push = (i) => { if (cand[i] && !bg[i]) { bg[i] = 1; stack.push(i); } };
+  for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+  while (stack.length) {
+    const i = stack.pop(), x = i % w, y = (i / w) | 0;
+    if (x > 0) push(i - 1);
+    if (x < w - 1) push(i + 1);
+    if (y > 0) push(i - w);
+    if (y < h - 1) push(i + w);
+  }
+
+  // alpha: fon 0, fon yonidagi oqish chetlar yarim shaffof
+  const rgba = Buffer.alloc(n * 4);
+  let x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (let i = 0; i < n; i++) {
+    const x = i % w, y = (i / w) | 0;
+    let a = bg[i] ? 0 : 255;
+    if (!bg[i]) {
+      const nearBg =
+        (x > 0 && bg[i - 1]) || (x < w - 1 && bg[i + 1]) || (y > 0 && bg[i - w]) || (y < h - 1 && bg[i + w]);
+      if (nearBg) a = Math.round(Math.min(1, Math.max(0, (255 - minv[i]) / 55)) * 255);
+    }
+    rgba[i * 4] = data[i * 3];
+    rgba[i * 4 + 1] = data[i * 3 + 1];
+    rgba[i * 4 + 2] = data[i * 3 + 2];
+    rgba[i * 4 + 3] = a;
+    if (a > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+
+  const out = file.replace(/\.jpg$/, ".png");
+  await sharp(rgba, { raw: { width: w, height: h, channels: 4 } })
+    .extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 })
+    .resize({ height: 1000, withoutEnlargement: true })
+    .png({ compressionLevel: 9 })
+    .toFile(out);
+  return out;
+}
+
+(async () => {
+  const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".jpg"));
+  for (const f of files) {
+    const out = await removeBackground(path.join(DIR, f));
+    console.log(`  ✓ ${path.basename(out)}`);
+  }
+  console.log(`Fon olib tashlandi: ${files.length} ta rasm.`);
+})();

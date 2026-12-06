@@ -8,3 +8,4 @@ uploads
 
 # Fragrantica'dan yuklanadigan rasmlar (mualliflik huquqi brendlarda)
 seed/images/*.jpg
+seed/images/*.png

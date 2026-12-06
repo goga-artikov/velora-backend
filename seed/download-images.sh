@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Original flakon rasmlarini seed/images/ ga yuklab oladi.
 # Ishga tushirish (VELORA-BACKEND papkasida):  bash seed/download-images.sh
-# Rasmlar Fragrantica'dan olinadi va .gitignore tufayli GitHub'ga chiqmaydi.
+# Rasmlar Fragrantica'dan olinadi, oq foni olib tashlanadi (seed/remove-bg.js)
+# va .gitignore tufayli GitHub'ga chiqmaydi.
 set -e
 cd "$(dirname "$0")"
 mkdir -p images
@@ -28,4 +29,6 @@ download interlude-man 15294
 download layton 39314
 download angels-share 62615
 
-echo "Tayyor: $(ls images/*.jpg | wc -l | tr -d " ") ta rasm seed/images/ ichida. Endi: npm run seed"
+echo "Oq fon olib tashlanmoqda..."
+node remove-bg.js
+echo "Tayyor: $(ls images/*.png | wc -l | tr -d " ") ta shaffof rasm seed/images/ ichida. Endi: npm run seed"
