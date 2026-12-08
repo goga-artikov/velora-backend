@@ -6,6 +6,8 @@ import {
   ProductUpdateInput,
 } from "../libs/types/product";
 import ProductModel from "../schema/Product.model";
+import OrderItemModel from "../schema/OrderItem.model";
+import { OrderStatus } from "../libs/enums/order.enum";
 import { shapeIntoMongooseObjectId } from "../libs/utils/config";
 import { T } from "../libs/types/common";
 import { ProductStatus } from "../libs/enums/product.enum";
@@ -16,10 +18,12 @@ import { ViewGroup } from "../libs/enums/view.enum";
 
 class ProductService {
   private readonly productModel;
+  private readonly orderItemModel;
   public viewService;
 
   constructor() {
     this.productModel = ProductModel;
+    this.orderItemModel = OrderItemModel;
     this.viewService = new ViewService();
   }
   /* SPA */
@@ -47,6 +51,60 @@ class ProductService {
         { $sort: sort },
         { $skip: (inquiry.page - 1) * inquiry.limit },
         { $limit: inquiry.limit * 1 },
+      ])
+      .exec();
+    return result;
+  }
+
+  /**
+   * Eng ko'p sotilgan parfyumlar.
+   * Faqat to'langan (PROCESS) va yetkazilgan (FINISH) buyurtmalar sanaladi.
+   * Har bir parfyumga soldCount (sotilgan dona) qo'shib qaytaradi.
+   */
+  public async getBestSellers(limit: number): Promise<Product[]> {
+    const result = await this.orderItemModel
+      .aggregate([
+        // buyurtma holatini olish uchun orders bilan bog'laymiz
+        {
+          $lookup: {
+            from: "orders",
+            localField: "orderId",
+            foreignField: "_id",
+            as: "order",
+          },
+        },
+        { $unwind: "$order" },
+        {
+          $match: {
+            "order.orderStatus": {
+              $in: [OrderStatus.PROCESS, OrderStatus.FINISH],
+            },
+          },
+        },
+        // har bir parfyum bo'yicha sotilgan donalar yig'indisi
+        {
+          $group: { _id: "$productId", soldCount: { $sum: "$itemQuantity" } },
+        },
+        { $sort: { soldCount: -1 } },
+        // parfyum ma'lumotlarini qo'shamiz (faqat do'konda ko'rinadiganlari)
+        {
+          $lookup: {
+            from: "products",
+            localField: "_id",
+            foreignField: "_id",
+            as: "product",
+          },
+        },
+        { $unwind: "$product" },
+        { $match: { "product.productStatus": ProductStatus.PROCESS } },
+        { $limit: limit },
+        {
+          $replaceRoot: {
+            newRoot: {
+              $mergeObjects: ["$product", { soldCount: "$soldCount" }],
+            },
+          },
+        },
       ])
       .exec();
     return result;

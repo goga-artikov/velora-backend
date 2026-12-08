@@ -17,6 +17,7 @@ export interface Product {
   productDesc?: string;
   productImages: string[];
   productViews: number;
+  soldCount?: number; // faqat best-sellers javobida
   createdAt: Date;
   updatedAt: Date;
 }

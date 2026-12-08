@@ -36,6 +36,7 @@ Rasmlar Fragrantica'dan `seed/images/` ga yuklanadi (GitHub'ga chiqmaydi), keyin
 | POST | `/member/update` | ✓ | Profilni yangilash (`memberImage` fayl) |
 | GET | `/member/top-users` | — | Eng faol foydalanuvchilar |
 | GET | `/product/all?page=1&limit=8&order=createdAt&productCollection=MEN&search=dior` | — | Parfyumlar ro'yxati |
+| GET | `/product/best-sellers?limit=4` | — | Eng ko'p sotilgan parfyumlar (`soldCount` bilan) |
 | GET | `/product/:id` | ixtiyoriy | Bitta parfyum (+ ko'rishlar soni) |
 | POST | `/order/create` | ✓ | Buyurtma berish |
 | GET | `/order/all?page=1&limit=5&orderStatus=PAUSE` | ✓ | Mening buyurtmalarim |
