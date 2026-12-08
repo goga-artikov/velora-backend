@@ -28,6 +28,8 @@ interface SeedPerfume {
   productLeftCount: number;
   productDesc: string;
   image: string;
+  // shu atirning boshqa hajmlari (har biri bazada alohida mahsulot bo'ladi)
+  otherSizes?: { productVolume: number; productPrice: number; productLeftCount: number }[];
 }
 
 const SEED_DIR = path.join(process.cwd(), "seed");
@@ -60,28 +62,36 @@ async function seed() {
       path.join(UPLOAD_DIR, item.image),
     );
 
-    const filter = {
-      productBrand: item.productBrand,
-      productName: item.productName,
-      productVolume: item.productVolume,
-    };
-    const update = {
-      productStatus: ProductStatus.PROCESS,
-      productCollection: item.productCollection,
-      productBrand: item.productBrand,
-      productName: item.productName,
-      productVolume: item.productVolume,
-      productPrice: item.productPrice,
-      productLeftCount: item.productLeftCount,
-      productDesc: item.productDesc,
-      productImages: [`uploads/products/${item.image}`],
-    };
+    // asosiy hajm + qo'shimcha hajmlar
+    const sizes = [
+      { productVolume: item.productVolume, productPrice: item.productPrice, productLeftCount: item.productLeftCount },
+      ...(item.otherSizes ?? []),
+    ];
 
-    await ProductModel.findOneAndUpdate(filter, update, {
-      upsert: true,
-      new: true,
-    }).exec();
-    console.log(`  ✓ ${item.productBrand} — ${item.productName}`);
+    for (const size of sizes) {
+      const filter = {
+        productBrand: item.productBrand,
+        productName: item.productName,
+        productVolume: size.productVolume,
+      };
+      const update = {
+        productStatus: ProductStatus.PROCESS,
+        productCollection: item.productCollection,
+        productBrand: item.productBrand,
+        productName: item.productName,
+        productVolume: size.productVolume,
+        productPrice: size.productPrice,
+        productLeftCount: size.productLeftCount,
+        productDesc: item.productDesc,
+        productImages: [`uploads/products/${item.image}`],
+      };
+
+      await ProductModel.findOneAndUpdate(filter, update, {
+        upsert: true,
+        new: true,
+      }).exec();
+    }
+    console.log(`  ✓ ${item.productBrand} — ${item.productName} (${sizes.map((x) => x.productVolume).join(" / ")} ml)`);
   }
 
   console.log(`seed: ${perfumes.length} perfumes are in the shop.`);

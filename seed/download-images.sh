@@ -26,7 +26,7 @@ download coco-mademoiselle 611
 download miss-dior 68905
 download libre 56077
 download shalimar 53
-download naxos 30529
+# naxos o'chirildi (admin paneldan olib tashlangan)
 download interlude-man 15294
 download layton 39314
 download angels-share 62615

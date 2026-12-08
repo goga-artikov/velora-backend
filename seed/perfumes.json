@@ -7,7 +7,19 @@
     "productPrice": 325,
     "productLeftCount": 14,
     "productDesc": "Jasmine and saffron meet ambergris and freshly cut cedar. A luminous, mineral warmth that stays on skin and fabric for hours.",
-    "image": "baccarat-rouge-540.png"
+    "image": "baccarat-rouge-540.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 225,
+        "productLeftCount": 19
+      },
+      {
+        "productVolume": 100,
+        "productPrice": 520,
+        "productLeftCount": 8
+      }
+    ]
   },
   {
     "productBrand": "Le Labo",
@@ -17,7 +29,19 @@
     "productPrice": 230,
     "productLeftCount": 18,
     "productDesc": "Australian sandalwood, cardamom and violet over leather and papyrus. Smoky, dry and quietly addictive.",
-    "image": "santal-33.png"
+    "image": "santal-33.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 160,
+        "productLeftCount": 25
+      },
+      {
+        "productVolume": 100,
+        "productPrice": 370,
+        "productLeftCount": 10
+      }
+    ]
   },
   {
     "productBrand": "Byredo",
@@ -27,7 +51,19 @@
     "productPrice": 210,
     "productLeftCount": 11,
     "productDesc": "Bergamot, juniper and pine needles fade into vanilla and sandalwood. Fresh soil, campfire, open road.",
-    "image": "gypsy-water.png"
+    "image": "gypsy-water.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 145,
+        "productLeftCount": 15
+      },
+      {
+        "productVolume": 100,
+        "productPrice": 335,
+        "productLeftCount": 6
+      }
+    ]
   },
   {
     "productBrand": "Jo Malone London",
@@ -37,7 +73,19 @@
     "productPrice": 165,
     "productLeftCount": 22,
     "productDesc": "Ambrette seeds, sea salt and sage. Windswept cliffs and a mineral breeze, bright and easy to wear every day.",
-    "image": "wood-sage-sea-salt.png"
+    "image": "wood-sage-sea-salt.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 75,
+        "productLeftCount": 30
+      },
+      {
+        "productVolume": 50,
+        "productPrice": 105,
+        "productLeftCount": 30
+      }
+    ]
   },
   {
     "productBrand": "Dior",
@@ -47,7 +95,19 @@
     "productPrice": 185,
     "productLeftCount": 20,
     "productDesc": "Grapefruit and cinnamon open onto lavender, licorice and amberwood. Concentrated, spicy and long-lasting.",
-    "image": "sauvage-elixir.png"
+    "image": "sauvage-elixir.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 85,
+        "productLeftCount": 28
+      },
+      {
+        "productVolume": 50,
+        "productPrice": 120,
+        "productLeftCount": 28
+      }
+    ]
   },
   {
     "productBrand": "Creed",
@@ -57,7 +117,14 @@
     "productPrice": 495,
     "productLeftCount": 6,
     "productDesc": "Pineapple, blackcurrant and birch over oakmoss and musk. Smoky fruit with a confident, polished trail.",
-    "image": "aventus.png"
+    "image": "aventus.png",
+    "otherSizes": [
+      {
+        "productVolume": 50,
+        "productPrice": 320,
+        "productLeftCount": 8
+      }
+    ]
   },
   {
     "productBrand": "Tom Ford",
@@ -67,7 +134,19 @@
     "productPrice": 290,
     "productLeftCount": 9,
     "productDesc": "Rare oud, rosewood and cardamom, softened by tonka bean and amber. Dark, smooth and refined.",
-    "image": "oud-wood.png"
+    "image": "oud-wood.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 205,
+        "productLeftCount": 12
+      },
+      {
+        "productVolume": 100,
+        "productPrice": 465,
+        "productLeftCount": 5
+      }
+    ]
   },
   {
     "productBrand": "Chanel",
@@ -77,7 +156,19 @@
     "productPrice": 185,
     "productLeftCount": 16,
     "productDesc": "Citrus and lavender settle into New Caledonian sandalwood and cedar. Clean, woody and timeless.",
-    "image": "bleu-de-chanel.png"
+    "image": "bleu-de-chanel.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 85,
+        "productLeftCount": 22
+      },
+      {
+        "productVolume": 50,
+        "productPrice": 120,
+        "productLeftCount": 22
+      }
+    ]
   },
   {
     "productBrand": "Chanel",
@@ -87,7 +178,19 @@
     "productPrice": 150,
     "productLeftCount": 19,
     "productDesc": "Orange and bergamot with rose and jasmine over patchouli and vetiver. Bright, fresh and unmistakably elegant.",
-    "image": "coco-mademoiselle.png"
+    "image": "coco-mademoiselle.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 105,
+        "productLeftCount": 26
+      },
+      {
+        "productVolume": 100,
+        "productPrice": 240,
+        "productLeftCount": 11
+      }
+    ]
   },
   {
     "productBrand": "Dior",
@@ -97,7 +200,19 @@
     "productPrice": 135,
     "productLeftCount": 21,
     "productDesc": "Grasse rose and lily of the valley over iris and vanilla. A soft floral bouquet with a velvety finish.",
-    "image": "miss-dior.png"
+    "image": "miss-dior.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 95,
+        "productLeftCount": 29
+      },
+      {
+        "productVolume": 100,
+        "productPrice": 215,
+        "productLeftCount": 12
+      }
+    ]
   },
   {
     "productBrand": "Yves Saint Laurent",
@@ -107,7 +222,19 @@
     "productPrice": 135,
     "productLeftCount": 17,
     "productDesc": "French lavender and orange blossom on a warm base of vanilla and musk. Floral, bold and free.",
-    "image": "libre.png"
+    "image": "libre.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 95,
+        "productLeftCount": 23
+      },
+      {
+        "productVolume": 100,
+        "productPrice": 215,
+        "productLeftCount": 10
+      }
+    ]
   },
   {
     "productBrand": "Guerlain",
@@ -117,17 +244,19 @@
     "productPrice": 130,
     "productLeftCount": 8,
     "productDesc": "Bergamot, iris and tonka bean wrapped in Tahitian vanilla. The original oriental, powdery and warm.",
-    "image": "shalimar.png"
-  },
-  {
-    "productBrand": "Xerjoff",
-    "productName": "Naxos",
-    "productCollection": "NICHE",
-    "productVolume": 100,
-    "productPrice": 310,
-    "productLeftCount": 7,
-    "productDesc": "Sicilian honey, lavender and tobacco leaf over cinnamon and tonka. Sweet, golden and rich.",
-    "image": "naxos.png"
+    "image": "shalimar.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 90,
+        "productLeftCount": 11
+      },
+      {
+        "productVolume": 100,
+        "productPrice": 210,
+        "productLeftCount": 4
+      }
+    ]
   },
   {
     "productBrand": "Amouage",
@@ -137,7 +266,14 @@
     "productPrice": 370,
     "productLeftCount": 5,
     "productDesc": "Frankincense, oregano and amber with leather and oud. Smoky, resinous and dramatic.",
-    "image": "interlude-man.png"
+    "image": "interlude-man.png",
+    "otherSizes": [
+      {
+        "productVolume": 50,
+        "productPrice": 240,
+        "productLeftCount": 7
+      }
+    ]
   },
   {
     "productBrand": "Parfums de Marly",
@@ -147,7 +283,14 @@
     "productPrice": 350,
     "productLeftCount": 10,
     "productDesc": "Apple, lavender and geranium over vanilla, cardamom and guaiac wood. Fresh and spicy, with a creamy dry-down.",
-    "image": "layton.png"
+    "image": "layton.png",
+    "otherSizes": [
+      {
+        "productVolume": 50,
+        "productPrice": 230,
+        "productLeftCount": 14
+      }
+    ]
   },
   {
     "productBrand": "Kilian Paris",
@@ -157,7 +300,14 @@
     "productPrice": 295,
     "productLeftCount": 12,
     "productDesc": "Cognac, cinnamon and tonka bean with praline and sandalwood. Warm, boozy and gourmand.",
-    "image": "angels-share.png"
+    "image": "angels-share.png",
+    "otherSizes": [
+      {
+        "productVolume": 100,
+        "productPrice": 470,
+        "productLeftCount": 7
+      }
+    ]
   },
   {
     "productBrand": "Chanel",
@@ -167,7 +317,19 @@
     "productPrice": 150,
     "productLeftCount": 18,
     "productDesc": "Blood mandarin and sea notes over vetiver, tonka and white musk. Fresh and clean in the morning, warm and soft by the evening.",
-    "image": "allure-homme-sport.png"
+    "image": "allure-homme-sport.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 70,
+        "productLeftCount": 25
+      },
+      {
+        "productVolume": 50,
+        "productPrice": 100,
+        "productLeftCount": 25
+      }
+    ]
   },
   {
     "productBrand": "Creed",
@@ -177,7 +339,14 @@
     "productPrice": 495,
     "productLeftCount": 7,
     "productDesc": "Iris and lemon verbena on a bed of violet leaf, sandalwood and ambergris. A green, well-groomed classic from 1985.",
-    "image": "green-irish-tweed.png"
+    "image": "green-irish-tweed.png",
+    "otherSizes": [
+      {
+        "productVolume": 50,
+        "productPrice": 320,
+        "productLeftCount": 9
+      }
+    ]
   },
   {
     "productBrand": "Hermès",
@@ -187,7 +356,19 @@
     "productPrice": 135,
     "productLeftCount": 15,
     "productDesc": "Orange and grapefruit meet pepper, flint and vetiver. A dry, mineral and woody scent that feels close to the earth.",
-    "image": "terre-d-hermes.png"
+    "image": "terre-d-hermes.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 60,
+        "productLeftCount": 21
+      },
+      {
+        "productVolume": 50,
+        "productPrice": 90,
+        "productLeftCount": 21
+      }
+    ]
   },
   {
     "productBrand": "Dior",
@@ -197,7 +378,19 @@
     "productPrice": 135,
     "productLeftCount": 16,
     "productDesc": "Pear and magnolia open onto jasmine, tuberose and rose, with soft musk underneath. A luminous white floral.",
-    "image": "j-adore.png"
+    "image": "j-adore.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 95,
+        "productLeftCount": 22
+      },
+      {
+        "productVolume": 100,
+        "productPrice": 215,
+        "productLeftCount": 9
+      }
+    ]
   },
   {
     "productBrand": "Chanel",
@@ -207,7 +400,19 @@
     "productPrice": 155,
     "productLeftCount": 12,
     "productDesc": "Sparkling aldehydes, ylang-ylang and neroli over iris, jasmine and rose, settling into sandalwood and vanilla. The legend.",
-    "image": "chanel-no5.png"
+    "image": "chanel-no5.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 110,
+        "productLeftCount": 16
+      },
+      {
+        "productVolume": 100,
+        "productPrice": 250,
+        "productLeftCount": 7
+      }
+    ]
   },
   {
     "productBrand": "Lancôme",
@@ -217,7 +422,19 @@
     "productPrice": 125,
     "productLeftCount": 20,
     "productDesc": "Black currant and pear, a heart of iris and jasmine, and a warm base of praline, vanilla and patchouli. Sweet and joyful.",
-    "image": "la-vie-est-belle.png"
+    "image": "la-vie-est-belle.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 90,
+        "productLeftCount": 28
+      },
+      {
+        "productVolume": 100,
+        "productPrice": 200,
+        "productLeftCount": 12
+      }
+    ]
   },
   {
     "productBrand": "Tom Ford",
@@ -227,7 +444,19 @@
     "productPrice": 300,
     "productLeftCount": 9,
     "productDesc": "Tobacco leaf and spices melt into vanilla, cacao, tonka and dried fruits. Rich, creamy and made for cold evenings.",
-    "image": "tobacco-vanille.png"
+    "image": "tobacco-vanille.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 210,
+        "productLeftCount": 12
+      },
+      {
+        "productVolume": 100,
+        "productPrice": 480,
+        "productLeftCount": 5
+      }
+    ]
   },
   {
     "productBrand": "Maison Margiela",
@@ -237,7 +466,19 @@
     "productPrice": 160,
     "productLeftCount": 14,
     "productDesc": "Pink pepper and neroli, a heart of rum and clary sage, and a base of tobacco leaf and vanilla. A warm night in a jazz bar.",
-    "image": "jazz-club.png"
+    "image": "jazz-club.png",
+    "otherSizes": [
+      {
+        "productVolume": 30,
+        "productPrice": 70,
+        "productLeftCount": 19
+      },
+      {
+        "productVolume": 50,
+        "productPrice": 105,
+        "productLeftCount": 19
+      }
+    ]
   },
   {
     "productBrand": "Frédéric Malle",
@@ -247,7 +488,14 @@
     "productPrice": 345,
     "productLeftCount": 6,
     "productDesc": "A dark Turkish rose with raspberry, clove and cinnamon, over patchouli, incense and sandalwood. Bold and lasting.",
-    "image": "portrait-of-a-lady.png"
+    "image": "portrait-of-a-lady.png",
+    "otherSizes": [
+      {
+        "productVolume": 100,
+        "productPrice": 550,
+        "productLeftCount": 3
+      }
+    ]
   },
   {
     "productBrand": "Amouage",
@@ -257,6 +505,13 @@
     "productPrice": 360,
     "productLeftCount": 8,
     "productDesc": "Rosemary and pink pepper, a heart of neroli, jasmine and orris, and a creamy sandalwood base. Clean, polished and elegant.",
-    "image": "reflection-man.png"
+    "image": "reflection-man.png",
+    "otherSizes": [
+      {
+        "productVolume": 50,
+        "productPrice": 235,
+        "productLeftCount": 11
+      }
+    ]
   }
 ]
