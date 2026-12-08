@@ -33,8 +33,9 @@ memberController.getAdmin = async (req: Request, res: Response) => {
 memberController.signup = async (req: Request, res: Response) => {
   try {
     console.log("signup");
-    const input: MemberInput = req.body,
-      result: Member = await memberService.signup(input);
+    const input: MemberInput = req.body;
+    if (req.file) input.memberImage = req.file.path; // rasm tanlangan bo'lsa
+    const result: Member = await memberService.signup(input);
     const token = await authService.createToken(result);
 
     res.cookie("accessToken", token, {

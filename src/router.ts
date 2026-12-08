@@ -8,7 +8,11 @@ import orderController from "./controllers/order.controller";
 /** Member */
 router.get("/member/admin", memberController.getAdmin);
 router.post("/member/login", memberController.login);
-router.post("/member/signup", memberController.signup);
+router.post(
+  "/member/signup",
+  uploader("members").single("memberImage"), // ixtiyoriy profil rasmi
+  memberController.signup,
+);
 router.post(
   "/member/logout",
   memberController.verifyAuth,
