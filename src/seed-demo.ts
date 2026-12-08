@@ -3,7 +3,7 @@
  *
  * Ishga tushirish:  npm run seed:demo      (avval: npm run seed)
  *
- * - 14 ta mijoz (parol hammasida: velora1234), har birida avatar (seed/avatars/)
+ * - 14 ta mijoz (parol hammasida: velora1234)
  * - har biriga 1–6 ta buyurtma, 1–3 xil parfyum bilan
  * - holatlar: FINISH (yetkazilgan), PROCESS (to'langan), PAUSE (to'lanmagan)
  * - memberPoints = to'langan buyurtmalar soni (backend ham to'lovda +1 beradi)
@@ -13,8 +13,6 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-import fs from "fs";
-import path from "path";
 import mongoose from "mongoose";
 import * as bcrypt from "bcryptjs";
 import MemberModel from "./schema/Member.model";
@@ -88,11 +86,6 @@ async function seedDemo() {
     return products[products.length - 1];
   };
 
-  // avatarlar: seed/avatars -> uploads/members
-  const AVATAR_SRC = path.join(process.cwd(), "seed", "avatars");
-  const AVATAR_DIR = path.join(process.cwd(), "uploads", "members");
-  fs.mkdirSync(AVATAR_DIR, { recursive: true });
-
   const salt = await bcrypt.genSalt();
   const passwordHash = await bcrypt.hash(PASSWORD, salt);
   const DAY = 24 * 60 * 60 * 1000;
@@ -104,12 +97,6 @@ async function seedDemo() {
       console.log(`  – ${demo.nick}: this nick is already used by a real member, skipped`);
       continue;
     }
-    let memberImage: string | undefined;
-    if (fs.existsSync(path.join(AVATAR_SRC, `${demo.nick}.jpg`))) {
-      fs.copyFileSync(path.join(AVATAR_SRC, `${demo.nick}.jpg`), path.join(AVATAR_DIR, `${demo.nick}.jpg`));
-      memberImage = `uploads/members/${demo.nick}.jpg`;
-    }
-
     const joined = new Date(Date.now() - randomInt(40, 90) * DAY);
 
     // 2. mijoz
@@ -171,7 +158,6 @@ async function seedDemo() {
       memberPassword: passwordHash,
       memberAddress: demo.address,
       memberDesc: demo.desc,
-      ...(memberImage ? { memberImage } : {}),
       memberPoints: paidOrders,
       createdAt: joined,
       updatedAt: joined,
