@@ -24,6 +24,12 @@ npm run seed
 
 Rasmlar Fragrantica'dan `seed/images/` ga yuklanadi (GitHub'ga chiqmaydi), keyin `uploads/products/` ga nusxalanadi, parfyumlar `PROCESS` holatida qo'shiladi. Qayta ishga tushirsa dublikat qilmaydi.
 
+Demo mijozlar va buyurtmalar (Best sellers va Top users bo'limlari to'lishi uchun):
+
+```bash
+npm run seed:demo   # 14 ta mijoz, parol: velora1234
+```
+
 ## API
 
 | Method | URL | Auth | Vazifa |
