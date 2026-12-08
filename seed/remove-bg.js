@@ -17,14 +17,19 @@ async function removeBackground(file) {
   const { width: w, height: h } = info;
   const n = w * h;
 
-  // fon nomzodi: oq (min >= 236) va rangsiz (max - min <= 22)
+  // fon rangi: to'rt burchakning o'rtachasi (oq yoki och kulrang bo'lishi mumkin)
+  const corners = [0, w - 1, (h - 1) * w, n - 1];
+  const bgColor = [0, 1, 2].map((c) => corners.reduce((sum, i) => sum + data[i * 3 + c], 0) / 4);
+
+  // fon nomzodi: oq (min >= 236, rangsiz) yoki burchak rangiga yaqin
   const cand = new Uint8Array(n);
   const minv = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     const r = data[i * 3], g = data[i * 3 + 1], b = data[i * 3 + 2];
     const mn = Math.min(r, g, b), mx = Math.max(r, g, b);
     minv[i] = mn;
-    cand[i] = mn >= 236 && mx - mn <= 22 ? 1 : 0;
+    const nearBg = Math.hypot(r - bgColor[0], g - bgColor[1], b - bgColor[2]) < 28;
+    cand[i] = (mn >= 236 && mx - mn <= 22) || nearBg ? 1 : 0;
   }
 
   // chetdan flood fill
