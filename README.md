@@ -24,6 +24,14 @@ npm run seed
 
 Rasmlar Fragrantica'dan `seed/images/` ga yuklanadi (GitHub'ga chiqmaydi), keyin `uploads/products/` ga nusxalanadi, parfyumlar `PROCESS` holatida qo'shiladi. Qayta ishga tushirsa dublikat qilmaydi.
 
+Bosh sahifadagi 3D hikoya **Velora Anor** atiridan foydalanadi (30 / 50 / 100 ml). Faqat shuni qo'shish uchun:
+
+```bash
+npm run seed -- Anor
+```
+
+Qolgan parfyumlarning narxi va soniga tegmaydi. Anor rasmi (`seed/images/anor.png`) repoda bor, yuklash shart emas.
+
 ## API
 
 | Method | URL | Auth | Vazifa |

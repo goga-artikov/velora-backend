@@ -1,5 +1,19 @@
 [
   {
+    "productBrand": "Velora",
+    "productName": "Anor",
+    "productCollection": "UNISEX",
+    "productVolume": 50,
+    "productPrice": 72,
+    "productLeftCount": 20,
+    "productDesc": "Juicy pomegranate and pink pepper open first, then rose and saffron. By evening it settles into warm amber and cedarwood.",
+    "image": "anor.png",
+    "otherSizes": [
+      { "productVolume": 30, "productPrice": 48, "productLeftCount": 20 },
+      { "productVolume": 100, "productPrice": 110, "productLeftCount": 20 }
+    ]
+  },
+  {
     "productBrand": "Maison Francis Kurkdjian",
     "productName": "Baccarat Rouge 540",
     "productCollection": "UNISEX",

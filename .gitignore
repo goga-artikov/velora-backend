@@ -9,3 +9,5 @@ uploads
 # Fragrantica'dan yuklanadigan rasmlar (mualliflik huquqi brendlarda)
 seed/images/*.jpg
 seed/images/*.png
+# Anor o'zimizniki (3D flakondan olingan rasm), shuning uchun repoda turadi
+!seed/images/anor.png

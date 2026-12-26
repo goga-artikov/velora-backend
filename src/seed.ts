@@ -1,7 +1,8 @@
 /**
  * SEED: bazaga premium parfyumlarni qo'shadi.
  *
- * Ishga tushirish:  npm run seed
+ * Ishga tushirish:  npm run seed            (hamma parfyumlar)
+ *                   npm run seed -- Anor    (faqat nomi "Anor" bo'lgani, qolganlariga tegmaydi)
  *
  * 1. seed/perfumes.json dan parfyumlar ro'yxatini o'qiydi
  * 2. seed/images/ dagi original flakon rasmlarini uploads/products/ ga nusxalaydi
@@ -40,9 +41,15 @@ async function seed() {
   mongoose.set("strictQuery", false);
   await mongoose.connect(process.env.MONGODB_URL as string);
 
-  const perfumes: SeedPerfume[] = JSON.parse(
+  const allPerfumes: SeedPerfume[] = JSON.parse(
     fs.readFileSync(path.join(SEED_DIR, "perfumes.json"), "utf8"),
   );
+  // "npm run seed -- Anor" bo'lsa faqat shu nomdagisini olamiz
+  const onlyName = process.argv.slice(2).join(" ").trim().toLowerCase();
+  const perfumes = onlyName
+    ? allPerfumes.filter((item) => item.productName.toLowerCase() === onlyName)
+    : allPerfumes;
+  if (!perfumes.length) throw new Error(`"${onlyName}" seed/perfumes.json ichida topilmadi`);
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
   // rasmlar yuklab olinganini tekshirish
