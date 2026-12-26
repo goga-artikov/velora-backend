@@ -5,12 +5,41 @@
  *
  * Usul: rasm chetidan boshlab "oq va rangsiz" piksellarni to'ldirib (flood fill) boramiz.
  * Faqat chetga ulangan oq joylar o'chadi, shisha ichidagi oq yaltirashlar qoladi.
+ *
+ * Tiniq shishali flakonlarda bu usul chetlarini yeb qo'yadi (shisha ham oq). Ular uchun
+ * seed/outlines.json da flakon chizig'i bor: [x, y] nuqtalar, rasmga nisbatan foizda.
  */
 const fs = require("fs");
 const path = require("path");
 const sharp = require("sharp");
 
 const DIR = path.join(__dirname, "images");
+const OUTLINES = JSON.parse(fs.readFileSync(path.join(__dirname, "outlines.json"), "utf8"));
+
+// Chizig'i ma'lum flakon: chiziq ichini to'liq qoldirib, tashqarisini kesamiz
+async function cutByOutline(file, outline) {
+  const { width: w, height: h } = await sharp(file).metadata();
+  const points = outline.map(([x, y]) => [(x / 100) * w, (y / 100) * h]);
+  const xs = points.map((p) => p[0]);
+  const ys = points.map((p) => p[1]);
+  const left = Math.floor(Math.min(...xs));
+  const top = Math.floor(Math.min(...ys));
+  const mask = `<svg width="${w}" height="${h}"><polygon points="${points.map((p) => p.join(",")).join(" ")}" stroke-linejoin="round" fill="#fff"/></svg>`;
+
+  // sharp bitta zanjirda avval kesib, keyin composite qiladi, shuning uchun ikki bosqich
+  const cut = await sharp(file)
+    .ensureAlpha()
+    .composite([{ input: Buffer.from(mask), blend: "dest-in" }])
+    .png()
+    .toBuffer();
+  const out = file.replace(/\.jpg$/, ".png");
+  await sharp(cut)
+    .extract({ left, top, width: Math.min(w, Math.ceil(Math.max(...xs))) - left, height: Math.min(h, Math.ceil(Math.max(...ys))) - top })
+    .resize({ height: 1000, withoutEnlargement: true })
+    .png({ compressionLevel: 9 })
+    .toFile(out);
+  return out;
+}
 
 async function removeBackground(file) {
   const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -76,7 +105,9 @@ async function removeBackground(file) {
 (async () => {
   const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".jpg"));
   for (const f of files) {
-    const out = await removeBackground(path.join(DIR, f));
+    const outline = OUTLINES[path.basename(f, ".jpg")];
+    const file = path.join(DIR, f);
+    const out = outline ? await cutByOutline(file, outline) : await removeBackground(file);
     console.log(`  ✓ ${path.basename(out)}`);
   }
   console.log(`Fon olib tashlandi: ${files.length} ta rasm.`);

@@ -22,14 +22,15 @@ const MORGAN_FORMAT = "dev";
 const app = express();
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
-app.use("/uploads", express.static("./uploads"));
-app.use(express.json());
 app.use(
   cors({
     credentials: true,
     origin: true,
   }),
 );
+// cors() dan keyin turishi shart: React'dagi 3D sahna rasmlarni faqat CORS ruxsati bilan o'qiy oladi
+app.use("/uploads", express.static("./uploads"));
+app.use(express.json());
 app.use(cookieParser());
 app.use(morgan(MORGAN_FORMAT));
 

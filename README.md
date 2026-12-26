@@ -24,7 +24,11 @@ npm run seed
 
 Rasmlar Fragrantica'dan `seed/images/` ga yuklanadi (GitHub'ga chiqmaydi), keyin `uploads/products/` ga nusxalanadi, parfyumlar `PROCESS` holatida qo'shiladi. Qayta ishga tushirsa dublikat qilmaydi.
 
-Bosh sahifadagi 3D hikoya **Velora Anor** atiridan foydalanadi (30 / 50 / 100 ml). Faqat shuni qo'shish uchun:
+React'dagi 3D hikoya flakonlarni shu rasmlardan yasaydi, shuning uchun foni toza kesilgan bo'lishi kerak.
+Tiniq shishali flakonlarning chizig'i `seed/outlines.json` da ([x, y] nuqtalar, rasmga nisbatan foizda), `seed/remove-bg.js` shu bo'yicha kesadi.
+Rasmni almashtirsangiz, u yerdagi chiziqni ham yangilang yoki o'chiring.
+
+Bitta atirni qo'shish yoki yangilash (masalan 3D modelli **Velora Anor**):
 
 ```bash
 npm run seed -- Anor
